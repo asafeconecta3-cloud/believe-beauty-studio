@@ -18,12 +18,22 @@ Site do **Studio Believe Cabeleireiro** (Guarulhos / SP), espelhado a partir da 
 > Nota: este é o build publicado (HTML + CSS + JS), não o código-fonte TSX original do projeto Lovable.
 > Para alterações estruturais profundas em React, vale migrar para um projeto Vite/React-editorial no futuro.
 
+## SEO técnico incluído
+
+- Title/description exclusivos, canonical, `robots`/`googlebot`, Open Graph e Twitter Cards.
+- `HairSalon` JSON-LD com dados reais do studio (nome, endereço, telefone, Instagram).
+- `robots.txt` e `sitemap.xml` apontando para a URL do GitHub Pages.
+- Preconnect para Google Fonts, `overflow-x: clip`, `img/video { max-width: 100% }` e `prefers-reduced-motion`.
+
 ## Publicação
 
-- **GitHub Pages:** habilite em Settings → Pages → Source: GitHub Actions. O workflow publica em
+- **GitHub Pages:** em Settings → Pages → Build and deployment → **Source: GitHub Actions**
+  (o token de automação não tem permissão para ativar essa opção via API; é um clique no painel).
+  O workflow `.github/workflows/pages.yml` publica em
   `https://asafeconecta3-cloud.github.io/believe-beauty-studio/`.
 - **Vercel / Netlify / Cloudflare Pages:** aponte o diretório raiz do repositório, sem comando de build.
 
 ## Domínio próprio
 
-Ao configurar um domínio, atualize `og:image` e `twitter:image` em `index.html` para a URL absoluta do novo domínio e adicione canonical + sitemap/robots.
+Ao configurar um domínio, atualize `canonical` em `index.html`, `og:image`/`twitter:image` (URLs absolutas),
+o JSON-LD `url` e as URLs em `robots.txt` e `sitemap.xml`.
